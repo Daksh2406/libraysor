@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Gallery</title>
+  <style>
+    /* --- Basic Reset --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #f5f7fa);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1 {
+      text-align: center;
+      padding: 25px;
+      font-size: 2.2rem;
+      color: #1a237e;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    /* --- Gallery Grid --- */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      padding: 20px;
+      max-width: 1300px;
+      margin: auto;
+      width: 100%;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.06);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* --- Lightbox (Click to Enlarge) --- */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 85%;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(255,255,255,0.2);
+      animation: zoomIn 0.4s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .lightbox:target {
+      display: flex;
+    }
+
+    /* --- Footer --- */
+    footer {
+      background-color: #1a237e;
+      color: #fce4ec;
+      text-align: center;
+      padding: 15px 10px;
+      font-size: 1rem;
+      margin-top: auto;
+      letter-spacing: 1px;
+    }
+
+    footer span {
+      color: #ffeb3b;
+    }
+  </style>
+</head>
+<body>
+  <h1>My Photos Gallery</h1>
+
+  <div class="gallery">
+    <a href="#img1"><img src="WhatsApp Image 2025-10-26 at 19.14.00_18f90e91.jpg" alt="Group photo with plaque"></a>
+    <a href="#img2"><img src="WhatsApp Image 2025-10-26 at 19.14.17_69a2ed53.jpg" alt="Outdoor group photo of men"></a>
+    <a href="#img3"><img src="WhatsApp Image 2025-10-26 at 19.14.39_e570b445.jpg" alt="Girl receiving medal"></a>
+    <a href="#img4"><img src="WhatsApp Image 2025-10-26 at 19.14.20_7149471f.jpg" alt="Receiving certificate"></a>
+    <a href="#img5"><img src="WhatsApp Image 2025-10-26 at 19.14.09_cbcac6f0.jpg" alt="Boy receiving bicycle"></a>
+    <a href="#img6"><img src="WhatsApp Image 2025-10-26 at 19.14.40_384668b9.jpg" alt="Certificate distribution"></a>
+    <a href="#img7"><img src="WhatsApp Image 2025-10-26 at 19.14.40_f5f063ec.jpg" alt="Girl receiving award"></a>
+    <a href="#img8"><img src="WhatsApp Image 2025-10-26 at 19.14.39_0a962143.jpg" alt="Medal ceremony"></a>
+    <a href="#img9"><img src="WhatsApp Image 2025-10-26 at 19.14.38_205e8a19.jpg" alt="Indoor group photo"></a>
+    <a href="#img10"><img src="WhatsApp Image 2025-10-26 at 19.14.40_589e50fb.jpg" alt="Girl with medal"></a>
+    <a href="#img11"><img src="WhatsApp Image 2025-10-26 at 19.14.41_81fb8fe5.jpg" alt="Girl with medal"></a>
+    <a href="#img12"><img src="WhatsApp Image 2025-10-26 at 19.14.47_61bd90f4.jpg" alt="Award photo"></a>
+    <a href="#img13"><img src="WhatsApp Image 2025-10-26 at 19.14.50_b75fa49d.jpg" alt="Girl with award"></a>
+    <a href="#img14"><img src="WhatsApp Image 2025-10-26 at 19.15.00_fba46aa4.jpg" alt="Medal photo"></a>
+    <a href="#img15"><img src="daksh.jpg" alt="Medal photo"></a>
+    <a href="#img16"><img src="kalva.jpg" alt="Medal photo"></a>
+    <a href="#img17"><img src="new.jpg" alt="Medal photo"></a>
+    <a href="#img18"><img src="bak.jpg" alt="Medal photo"></a>
+    <a href="#img19"><img src="new3.jpg" alt="Medal photo"></a>
+    <a href="#img20"><img src="new4.jpg" alt="Medal photo"></a>
+  </div>
+
+  <!-- Lightbox Images -->
+  <div id="img1" class="lightbox"><a href="#"><img src="WhatsApp Image 2025-10-26 at 19.14.00_18f90e91.jpg"></a></div>
+  <div id="img2" class="lightbox"><a href="#"><img src="WhatsApp Image 2025-10-26 at 19.14.17_69a2ed53.jpg"></a></div>
+  <div id="img3" class="lightbox"><a href="#"><img src="WhatsApp Image 2025-10-26 at 19.14.39_e570b445.jpg"></a></div>
+  <div id="img4" class="lightbox"><a href="#"><img src="WhatsApp Image 2025-10-26 at 19.14.20_7149471f.jpg"></a></div>
+  <div id="img5" class="lightbox"><a href="#"><img src="WhatsApp Image 2025-10-26 at 19.14.09_cbcac6f0.jpg"></a></div>
+  <div id="img6" class="lightbox"><a href="#"><img src="WhatsApp Image 2025-10-26 at 19.14.40_384668b9.jpg"></a></div>
+  <div id="img7" class="lightbox"><a href="#"><img src="WhatsApp Image 2025-10-26 at 19.14.40_f5f063ec.jpg"></a></div>
+  <div id="img8" class="lightbox"><a href="#"><img src="WhatsApp Image 2025-10-26 at 19.14.39_0a962143.jpg"></a></div>
+  <div id="img9" class="lightbox"><a href="#"><img src="WhatsApp Image 2025-10-26 at 19.14.38_205e8a19.jpg"></a></div>
+  <div id="img10" class="lightbox"><a href="#"><img src="WhatsApp Image 2025-10-26 at 19.14.40_589e50fb.jpg"></a></div>
+  <div id="img11" class="lightbox"><a href="#"><img src="WhatsApp Image 2025-10-26 at 19.14.41_81fb8fe5.jpg"></a></div>
+  <div id="img12" class="lightbox"><a href="#"><img src="WhatsApp Image 2025-10-26 at 19.14.47_61bd90f4.jpg"></a></div>
+  <div id="img13" class="lightbox"><a href="#"><img src="WhatsApp Image 2025-10-26 at 19.14.50_b75fa49d.jpg"></a></div>
+  <div id="img15" class="lightbox"><a href="#"><img src="new.jpg"></a></div>
+  <div id="img16" class="lightbox"><a href="#"><img src="daksh.jpg"></a></div>
+  <div id="img17" class="lightbox"><a href="#"><img src="kalva.jpg"></a></div>
+  <div id="img18" class="lightbox"><a href="#"><img src="new3.jpg"></a></div>
+  <div id="img19" class="lightbox"><a href="#"><img src="new4.jpg"></a></div>
+
+
+  <!-- Footer -->
+  <footer>
+    © 2025 | Made with ❤️ by <span>Daksh Kumar</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Website</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* --- Header --- */
+    header {
+      background: #333;
+      color: #fff;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 { font-size: 22px; }
+
+    /* --- 3 Dot Menu --- */
+    .kebab { position: relative; display: inline-block; }
+    .kebab button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 6px;
+    }
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      display: block;
+      margin: 3px 0;
+    }
+    .menu {
+      position: absolute;
+      right: 0;
+      top: 40px;
+      background: #fff;
+      min-width: 160px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.15);
+      border-radius: 8px;
+      display: none;
+      z-index: 100;
+    }
+    .menu a {
+      display: block;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: #333;
+    }
+    .menu a:hover { background: #f3f3f3; }
+    .menu.show { display: block; }
+
+    /* --- Logo Circle --- */
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 80vh; /* center vertically */
+    }
+
+    .logo-circle {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 6px solid #1a237e; /* dark blue border */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    /* --- Other Sections --- */
+    section {
+      padding: 60px 30px;
+      text-align: center;
+      background: white;
+      margin: 20px auto;
+      border-radius: 12px;
+      max-width: 1000px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    section h2 { margin-bottom: 20px; font-size: 32px; }
+    section p, pre { color: #555; font-size: 16px; text-align: left; }
+
+    /* --- Slideshow --- */
+    .slideshow-container {
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+      margin: 30px auto;
+      overflow: hidden;
+      border-radius: 12px;
+      aspect-ratio: 16/9;
+      background: #000;
+    }
+
+    .mySlides { display: none; width: 100%; height: 100%; }
+    .mySlides img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .activeSlide { display: block; animation: fade 1.2s ease-in-out; }
+    @keyframes fade { from { opacity: 0.4; } to { opacity: 1; } }
+
+    .dots {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .dotSlide {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin: 0 4px;
+      background-color: #bbb;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .activeDot { background-color: #333; }
+
+    /* --- Footer --- */
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 768px) {
+      header h1 { font-size: 20px; }
+      .logo-circle { width: 180px; height: 180px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Sir Ambedkar Library Website</h1>
+    <div class="kebab">
+      <button id="kebabBtn">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </button>
+      <div class="menu" id="kebabMenu">
+        <a href="index.html">Home</a>
+        <a href="https://form.jotform.com/252773912832058">Admission</a>
+        <a href="Services.html">Services</a>
+        <a href="Achievement.html">Achievement</a>
+        <a href="Photo.html">Photo</a>
+        <a href="About.html">About</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Centered Logo -->
+  <div class="logo-container">
+    <div class="logo-circle">
+      <img src="logo.jpg" alt="Library Logo">
+    </div>
+  </div>
+
+  <!-- Library Rules -->
+  <section>
+    <h2>Library Rules</h2>
+    <pre>
+पुस्तकालय में हर समय शांति बनाए रखें।
+पुस्तकों और सामग्रियों को सावधानी से संभालें।
+उधार ली गई पुस्तकों को नियत तिथि पर लौटाएँ।
+मोबाइल फ़ोन साइलेंट मोड पर रखें।
+खाने-पीने की चीज़ अंदर ले जाने की अनुमति नहीं है।
+संसाधनों का उपयोग अध्ययन और शोध के लिए करें।
+निर्देशों का पालन करें और अनुशासन बनाए रखें।
+    </pre>
+  </section>
+
+  <!-- Slideshow -->
+  <div class="slideshow-container">
+    <div class="mySlides activeSlide"><img src="ab.jpg" alt="Library Image 1"></div>
+    <div class="mySlides"><img src="Anim.jpg" alt="Library Image 2"></div>
+    <div class="mySlides"><img src="Anim (2).jpg" alt="Library Image 3"></div>
+    <div class="mySlides"><img src="anim (3).jpg" alt="Library Image 4"></div>
+    <div class="mySlides"><img src="girl.jpg" alt="Library Image 5"></div>
+  </div>
+
+  <div class="dots">
+    <span class="dotSlide activeDot"></span>
+    <span class="dotSlide"></span>
+    <span class="dotSlide"></span>
+    <span class="dotSlide"></span>
+    <span class="dotSlide"></span>
+  </div>
+
+  <!-- About -->
+  <section>
+    <h2>About This Library</h2>
+    <p>
+पुस्तकालय ज्ञान और सीखने का एक स्थान है, जहाँ सभी के लिए पुस्तकें और डिजिटल संसाधन उपलब्ध हैं। यह पढ़ने, शोध और रचनात्मकता को प्रोत्साहित करता है।
+    </p>
+  </section>
+
+  <!-- Contact -->
+  <section>
+    <h2>Contact Us</h2>
+    <p>
+Email: Anujmrt0026@mail.com<br>
+Phone: +91 9627055428<br>
+Address: Mohalla Khalsa, Village Abdullapur, Meerut, U.P 250001
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Library Website | Made by Daksh Kumar</p>
+  </footer>
+
+  <script>
+    // --- Menu ---
+    document.addEventListener("DOMContentLoaded", () => {
+      const kebabBtn = document.getElementById("kebabBtn");
+      const kebabMenu = document.getElementById("kebabMenu");
+
+      kebabBtn.addEventListener("click", () => {
+        kebabMenu.classList.toggle("show");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!kebabBtn.contains(e.target) && !kebabMenu.contains(e.target)) {
+          kebabMenu.classList.remove("show");
+        }
+      });
+    });
+
+    // --- Slideshow ---
+    let slideIndex = 0;
+    const slides = document.getElementsByClassName("mySlides");
+    const dots = document.getElementsByClassName("dotSlide");
+
+    function showSlides() {
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].classList.remove("activeSlide");
+        dots[i].classList.remove("activeDot");
+      }
+      slideIndex++;
+      if (slideIndex > slides.length) slideIndex = 1;
+      slides[slideIndex - 1].classList.add("activeSlide");
+      dots[slideIndex - 1].classList.add("activeDot");
+      setTimeout(showSlides, 3000);
+    }
+    showSlides();
+  </script>
+</body>
+</html>

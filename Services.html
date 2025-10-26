@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ambedkar Library Services</title>
+
+  <style>
+    /* 🌐 Global Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: #f5f6fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* 🏛 Header */
+    header {
+      background: #1a237e;
+      color: white;
+      text-align: center;
+      padding: 25px 10px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    /* 🌅 Hero Section */
+    .hero {
+      background: url('library-hero.jpg') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 120px 20px;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* 📚 Services Section */
+    .services {
+      padding: 70px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .services h2 {
+      font-size: 2.2rem;
+      color: #1a237e;
+      margin-bottom: 50px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .service-box {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 15px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .service-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+    }
+
+    .service-icon {
+      font-size: 45px;
+      color: #3949ab;
+      margin-bottom: 15px;
+    }
+
+    .service-box h3 {
+      color: #222;
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .service-box p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    /* 🦶 Footer */
+    footer {
+      background: #1a237e;
+      color: white;
+      text-align: center;
+      padding: 25px 10px;
+      margin-top: 60px;
+      font-size: 0.9rem;
+    }
+
+    /* 📱 Responsive Design */
+    @media (max-width: 992px) {
+      .hero h2 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 1.6rem;
+      }
+      header p {
+        font-size: 0.9rem;
+      }
+      .hero {
+        padding: 90px 20px;
+      }
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+      .hero p {
+        font-size: 0.95rem;
+      }
+      .services h2 {
+        font-size: 1.7rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 70px 15px;
+      }
+      .hero h2 {
+        font-size: 1.5rem;
+      }
+      .hero p {
+        font-size: 0.9rem;
+      }
+      .service-box {
+        padding: 20px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Dr. B. R. Ambedkar Library</h1>
+    <p>Knowledge | Discipline | Equality</p>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Our Library Services</h2>
+      <p>Empowering minds through access to books, technology, and lifelong learning opportunities.</p>
+    </div>
+  </section>
+
+  <section class="services">
+    <h2>Library Services</h2>
+
+    <div class="service-grid">
+      <div class="service-box">
+        <div class="service-icon">📚</div>
+        <h3>Book Lending Service</h3>
+        <p>Borrow books, journals, and magazines easily with convenient renewal options.</p>
+      </div>
+
+      <div class="service-box">
+        <div class="service-icon">💻</div>
+        <h3>Digital Library</h3>
+        <p>Access e-books, online journals, and study materials anytime, anywhere.</p>
+      </div>
+
+      <div class="service-box">
+        <div class="service-icon">👨‍🏫</div>
+        <h3>Study & Reading Rooms</h3>
+        <p>Quiet and comfortable reading spaces for all learners and researchers.</p>
+      </div>
+
+      <div class="service-box">
+        <div class="service-icon">🎓</div>
+        <h3>Career Guidance</h3>
+        <p>Workshops and counseling to prepare for exams and higher studies.</p>
+      </div>
+
+      <div class="service-box">
+        <div class="service-icon">🌐</div>
+        <h3>Free Wi-Fi Access</h3>
+        <p>High-speed internet for research, online learning, and e-resources.</p>
+      </div>
+
+      <div class="service-box">
+        <div class="service-icon">🤝</div>
+        <h3>Community Programs</h3>
+        <p>Book fairs, seminars, and educational events for awareness and growth.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Dr. B. R. Ambedkar Library | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
